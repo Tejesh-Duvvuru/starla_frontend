@@ -1,12 +1,22 @@
 import React, { useState } from "react";
 import ClipLoader from "react-spinners/ClipLoader";
+import env from "../../env.json"
+
+interface Item {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  stone_count?: number;
+  signedUrl?: string;
+}
 
 export default function UploadExtractor() {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [imageData, setImageData] = useState(null)
+  const [imageData, setImageData] = useState<Item | null>(null)
 
-  const uploadImage = async(event)=>{
+  const uploadImage = async(event:any)=>{
     console.log("eeee", event.target.files)
     setFile(event.target.files[0])
   }
@@ -27,7 +37,9 @@ export default function UploadExtractor() {
         body: formData
       }
 
-      let res = await fetch("http://localhost:3003/user/upload", options)
+      let url = `${env.BACKEND_URL}/user/upload`
+
+      let res = await fetch(url, options)
       console.log("res", res)
       if(!res.ok){
         alert("Something went wrong")
@@ -82,7 +94,7 @@ export default function UploadExtractor() {
             <p><strong>Category:</strong> {imageData.category}</p>
             <p><strong>Title:</strong> {imageData.title}</p>
             <p><strong>Description:</strong> {imageData.description}</p>
-            <p><strong>Stone Count:</strong> {imageData.stoneCount}</p>
+            <p><strong>Stone Count:</strong> {imageData.stone_count}</p>
             <p><strong>imgurl:</strong> <a href={imageData.signedUrl}>image link</a></p>
           </div>
         )}
